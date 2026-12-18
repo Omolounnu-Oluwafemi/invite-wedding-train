@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { MESSAGES, COUPLE } from '../config';
+import { MESSAGES, COUPLE, GROUPS } from '../config';
 import { reducedMotion } from '../effects';
 
 // Split a paragraph into sentences, keeping the punctuation.
@@ -37,6 +37,7 @@ const STEP_MS = 520; // gap between sentences lighting up when several are in vi
 
 export default function Letter({ name, team, role, onYes, onAgain, scroller }) {
   const m = MESSAGES[team];
+  const group = GROUPS[team];
   const [said, setSaid] = useState(false);
 
   // Reading items in order: the salute, every sentence, then the question.
@@ -147,7 +148,15 @@ export default function Letter({ name, team, role, onYes, onAgain, scroller }) {
         <div className="letter-bottom-emblem">✧</div>
 
         {said ? (
-          <p className="done">{m.thanks(name)}</p>
+          <div className="said-yes">
+            <p className="done" role="status">{m.thanks(name)}</p>
+            {group?.link && (
+              <a className="btn yes join" href={group.link} target="_blank" rel="noopener noreferrer">
+                {group.button}
+                <span aria-hidden="true"> →</span>
+              </a>
+            )}
+          </div>
         ) : (
           <button
             className="btn yes"

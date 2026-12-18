@@ -36,7 +36,7 @@ export const WELCOME_TEXT = {
 //         becomes the question, e.g. "Will you be my Best Man?"
 export const GUESTS = {
   bride: [
-    { name: 'Oluwanikinyo', role: 'Chief Bridesmaid', aka: ['Nikinyo', 'Kinyo'] },
+    { name: 'Oluwanikinyo', role: 'Chief Bridesmaid', aka: ['Nikinyo', 'Kinyo', 'Ninyo'] },
     { name: 'Ajibola', aka: ['Bola', 'Jibola'] },
     { name: 'Bukola', aka: ['Buky', 'Bukky', 'Buki', 'Bukki'] },
     { name: 'Titilope', aka: ['Titi', 'Lope'] },
@@ -57,9 +57,9 @@ export const GUESTS = {
     { name: 'Emmanuel', aka: ['Emma'] },
     { name: 'Solomon', aka: ['Solaj'] },
     { name: 'Semiu', aka: ['Samuel'] },
-    { name: 'Dele', aka: ['Oyedele'] },
+    { name: 'Oyedele', aka: ['Dele'] },
     { name: 'AyoOluwa', aka: ['Ayo'] },
-    { name: 'Timileyin', aka: ['Timi', 'Timmy'] },
+    { name: 'Timileyin', aka: ['Timi', 'Timmy', 'Timilehin'] },
     { name: 'Marvelous', aka: ['Marvellous'] },
     { name: 'Victor', aka: ['Vic'] },
     { name: 'Daniel', aka: ['Dann'] },
@@ -67,6 +67,7 @@ export const GUESTS = {
     { name: 'Johnson', aka: ['John'] },
     { name: 'Stephen', aka: ['Steve'] },
     { name: 'Isaac', aka: ['Shoelace'] },
+    { name: 'Olaitan', aka: ['Ola'] },
   ],
 };
 
@@ -75,6 +76,19 @@ export const GUESTS = {
 export const REVEAL_TEXT = {
   eyebrow: 'A PERSONAL NOTE FOR YOU,',
   button: 'Open my letter',
+};
+
+// WhatsApp group links. The button appears after the guest says yes.
+// Leave a link empty ('') and no button is shown for that side.
+export const GROUPS = {
+  bride: {
+    link: 'https://chat.whatsapp.com/D1GdKp3DLuuGGCI5ENPcBp',
+    button: 'Join the ladies on WhatsApp',
+  },
+  groom: {
+    link: '',
+    button: 'Join the guys on WhatsApp',
+  },
 };
 
 export const MESSAGES = {
@@ -94,7 +108,7 @@ export const MESSAGES = {
     askBig: 'Bridal Train?',
     signOff: `With all my love, ${COUPLE.bride}`,
     yes: 'Yes, I will!',
-    thanks: (name) => `Yay, ${name}! You just made my day. I'll be in touch with all the details.`,
+    thanks: (name) => `Yay, ${name}! You just made my day. More details will be shared on the group.`,
   },
   groom: {
     team: 'Team Groom',
@@ -111,6 +125,6 @@ export const MESSAGES = {
     askBig: "Groom's Train?",
     signOff: `Your Guy, ${COUPLE.groom}`,
     yes: "I'm in!",
-    thanks: (name) => `That's my guy, ${name}! I'll be in touch with all the details.`,
+    thanks: (name) => `That's my guy, ${name}! ${GROUPS.groom.link ? 'More details will be shared on the group.' : "I'll be in touch with all the details."}`,
   },
 };

@@ -9,10 +9,14 @@ export function findGuest(raw) {
   for (const k of tries) {
     for (const team of ['bride', 'groom']) {
       for (const g of GUESTS[team]) {
-        if (key(g.name) === k) return { name: g.name, team, role: g.role || '' };
-        // came in by a nickname: greet them by it
+        if (key(g.name) === k) return { name: g.name, fullName: g.name, team, role: g.role || '' };
+        // came in by a nickname: the letter uses it, the reveal shows the real name
         const nick = (g.aka || []).find((n) => key(n) === k);
-        if (nick) return { name: nick, team, role: g.role || '' };
+        if (nick) {
+          // two guests can share a nickname (Nike); then we can't tell whose real name to show
+          const sharers = [...GUESTS.bride, ...GUESTS.groom].filter((o) => (o.aka || []).some((n) => key(n) === k));
+          return { name: nick, fullName: sharers.length === 1 ? g.name : nick, team, role: g.role || '' };
+        }
       }
     }
   }

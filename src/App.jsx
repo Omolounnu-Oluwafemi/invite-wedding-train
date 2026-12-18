@@ -52,8 +52,8 @@ export default function App() {
     later(() => nameRef.current?.focus({ preventScroll: true }), reduce ? 50 : 4200);
   };
 
-  const reveal = ({ name, team, role }) => {
-    setGuest({ name, team, role });
+  const reveal = ({ name, fullName, team, role }) => {
+    setGuest({ name, fullName, team, role });
     setReading(false);
     if (!reducedMotion()) welcomeButterflies(3);
   };
@@ -107,7 +107,7 @@ export default function App() {
           </div>
         </div>
 
-        {guest && !reading && <Reveal name={guest.name} team={guest.team} role={guest.role} onDone={openLetter} />}
+        {guest && !reading && <Reveal name={guest.fullName} team={guest.team} role={guest.role} onDone={openLetter} />}
       </div>
 
       <noscript>An invitation from {COUPLE.groom} and {COUPLE.bride}.</noscript>
