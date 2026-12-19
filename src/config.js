@@ -104,8 +104,8 @@ export const MESSAGES = {
     ],
     // phrases that glow gold as they are read (must match the text above exactly)
     highlights: ["you're one of them", 'My day would be more beautiful with you in it'],
-    askSmall: 'Will you be part of my',
-    askBig: 'Bridal Train?',
+    askSmall: 'Will you be on my',
+    askBig: 'Bridal Train (Aso Ebi)?',
     signOff: `With all my love, ${COUPLE.bride}`,
     yes: 'Yes, I will!',
     thanks: (name) => `Yay, ${name}! You just made my day. More details will be shared on the group.`,
