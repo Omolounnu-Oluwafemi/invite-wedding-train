@@ -86,7 +86,7 @@ export const GROUPS = {
     button: 'Join the ladies on WhatsApp',
   },
   groom: {
-    link: '',
+    link: 'https://chat.whatsapp.com/BxUmDi6N6OCIeCvAH6PHNR?mode=gi_t',
     button: 'Join the guys on WhatsApp',
   },
 };
