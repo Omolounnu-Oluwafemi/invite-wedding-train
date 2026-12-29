@@ -51,6 +51,7 @@ export const GUESTS = {
     { name: 'Olanike', aka: ['Nike'] },
     { name: 'Beulah', aka: ['Beula'] },
     { name: 'Simbiat', aka: ['Simbi'] },
+    { name: 'Oluwamayowa', aka: ['Mayowa'] },
   ],
   groom: [
     { name: 'Oluwagbogo', role: 'Best Man', aka: ['Gbogo'] },
